@@ -8,7 +8,7 @@ __pycache__/
 *.py[cod]
 *.pyo
 *.pyc
-.streamlit/2
+.streamlit/
 
 # Environment Variables / Secrets
 .env

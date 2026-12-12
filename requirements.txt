@@ -1,24 +1,28 @@
-# Utilities
+streamlit
+# Utilitites 
 numpy
 pandas
 
-# Face Recognition
+# FACE RECOGNITION
 scikit-learn
 dlib-bin
 git+https://github.com/ageitgey/face_recognition_models
+setuptools<70.0.0
 
-# Compatibility
-setuptools<82
 
-# Backend
 supabase
 bcrypt
 
-# QR Code Generation
-segno
 
-# Image Processing
+
+segno
 pillow
 
-# Frontend
-streamlit
+
+
+librosa
+torch
+scipy
+webrtcvad-wheels; sys_platform == "win32"
+resemblyzer; sys_platform != "win32"
+# On Windows without MSVC Build Tools, run once in venv: pip install --no-deps resemblyzer
