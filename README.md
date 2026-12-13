@@ -2,6 +2,10 @@
 
 Smart AI Attendance (SnapClass) is a Streamlit-based classroom attendance application that uses facial recognition and optional voice recognition to identify students and record attendance.
 
+## Live Demo
+
+[SnapClass - Making Attendance faster using AI](https://ai-attendance-snap.streamlit.app/)
+
 ## Features
 
 - Separate student and teacher portals
