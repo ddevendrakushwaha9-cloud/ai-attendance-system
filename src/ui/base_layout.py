@@ -13,6 +13,14 @@ def style_background_home():
                 padding: 2.5rem !important;
                 border-radius: 5rem !important;
                 gap: 2rem !important;
+                box-sizing: border-box !important;
+                transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease !important;
+                will-change: transform;
+            }
+
+            .stApp div[data-testid="stColumn"]:hover {
+                transform: translateY(-3px) !important;
+                box-shadow: 0 10px 20px rgba(30, 41, 59, 0.10) !important;
             }
         </style>
     """, unsafe_allow_html=True)
@@ -35,11 +43,15 @@ def style_base_layout():
             @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap');
 
             .subject-card {
-                transition: transform 0.25s ease, box-shadow 0.25s ease !important;
+                position: relative;
+                transform: translateY(0) scale(1) !important;
+                transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease !important;
+                will-change: transform;
             }
 
             .subject-card:hover {
-                transform: translateY(-6px) !important;
+                transform: translateY(-6px) scale(1.01) !important;
+                border-color: #5865F2 !important;
                 box-shadow: 0 16px 32px rgba(88, 101, 242, 0.18) !important;
             }
 
