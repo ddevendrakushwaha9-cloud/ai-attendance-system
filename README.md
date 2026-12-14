@@ -1,33 +1,32 @@
-# Smart AI Attendance
+# SnapClass
 
-Smart AI Attendance (SnapClass) is a Streamlit-based classroom attendance application that uses facial recognition and optional voice recognition to identify students and record attendance.
+**SnapClass** is an AI-powered classroom attendance application built with Python and Streamlit. It uses face recognition for photo-based attendance and optional voice recognition for audio-based attendance.
 
 ## Live Demo
 
-[SnapClass - Making Attendance faster using AI](https://ai-attendance-snap.streamlit.app/)
+Try the deployed application: [SnapClass - Making Attendance faster using AI](https://ai-attendance-snap.streamlit.app/)
 
 ## Features
 
 - Separate student and teacher portals
-- Face-based student login and registration
+- Teacher registration and login
+- Student registration with face enrollment
 - Optional voice-profile enrollment
-- Face recognition attendance from classroom photos
-- Voice recognition attendance from recorded classroom audio
-- Subject creation and subject-code enrollment
-- Shareable subject join links and QR codes
-- Attendance summaries and historical teacher records
-- Supabase-backed data storage
+- Attendance using classroom photos
+- Optional attendance using recorded classroom audio
+- Subject and section management
+- Subject-code and QR-based student enrollment
+- Attendance summaries and historical attendance records
+- Supabase-backed storage
 
-## Tech Stack
+## Technology
 
-- Python and Streamlit
-- Supabase
-- dlib and face embeddings
-- scikit-learn
-- Resemblyzer and Librosa
-- NumPy and Pandas
-- bcrypt
-- Segno and Pillow
+- **Frontend:** Streamlit
+- **Database:** Supabase
+- **Face recognition:** `dlib`, `face_recognition_models`, and scikit-learn
+- **Voice recognition:** Resemblyzer, Librosa, and PyTorch
+- **Security:** bcrypt
+- **Utilities:** NumPy, Pandas, Segno, and Pillow
 
 ## Project Structure
 
@@ -35,62 +34,80 @@ Smart AI Attendance (SnapClass) is a Streamlit-based classroom attendance applic
 SNAPCLASS/
 ├── app.py
 ├── requirements.txt
+├── README.md
 └── src/
-    ├── components/       # Streamlit dialogs and UI components
-    ├── database/         # Supabase configuration and database operations
-    ├── pipelines/        # Face and voice recognition pipelines
-    ├── screens/          # Home, student, and teacher screens
-    └── ui/               # Shared layout and styling
+    ├── components/       # Streamlit dialogs and reusable UI components
+    ├── database/         # Supabase connection and data operations
+    ├── pipelines/        # Face and voice recognition logic
+    ├── screens/          # Student, teacher, and home screens
+    └── ui/               # Shared layout components
 ```
 
-## Prerequisites
+## Requirements
 
 - Python 3.10 or newer
 - A Supabase project
-- A working webcam and microphone for browser-based recognition
-- Visual C++ Build Tools may be required for local face-recognition dependencies
+- A webcam and microphone for recognition features
+- Internet access for the deployed dependencies and Supabase
 
-## Installation
+## Local Setup
 
-Clone the repository:
+### 1. Clone the repository
 
 ```bash
-git clone https://github.com/<your-username>/smart-ai-attendance.git
-cd smart-ai-attendance
+git clone https://github.com/ddevendrakushwaha9-cloud/ai-attendance-system.git
+cd ai-attendance-system
 ```
 
-Create and activate a virtual environment:
+### 2. Create a virtual environment
 
-```bash
+Windows (PowerShell):
+
+```powershell
 python -m venv .venv
-.venv\Scripts\activate
+.venv\Scripts\Activate.ps1
 ```
 
-Install dependencies:
+Windows (Command Prompt):
+
+```bat
+python -m venv .venv
+.venv\Scripts\activate.bat
+```
+
+### 3. Install dependencies
 
 ```bash
 python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-## Supabase Configuration
+On Windows, voice recognition support may require the package installed in the requirements file to be installed without dependencies after the initial setup:
 
-Create `.streamlit/secrets.toml` in the project root:
-
-```toml
-SUPABASE_URL = "your-supabase-project-url"
-SUPABASE_KEY = "your-supabase-anon-key"
+```bash
+pip install --no-deps resemblyzer
 ```
 
-The application expects Supabase tables for:
+## Supabase Configuration
 
-- `teachers`
-- `students`
-- `subjects`
-- `subject_students`
-- `attendance_logs`
+Create `.streamlit/secrets.toml` in the project root and add your Supabase credentials:
 
-The student face and voice embeddings, subject associations, and attendance records should be stored in columns compatible with the operations in `src/database/db.py`.
+```toml
+SUPABASE_URL = "https://your-project.supabase.co"
+SUPABASE_KEY = "your-anon-key"
+```
+
+The application uses the following tables:
+
+| Table | Purpose |
+|---|---|
+| `teachers` | Teacher accounts and credentials |
+| `students` | Student details and biometric embeddings |
+| `subjects` | Subjects and their teacher owners |
+| `subject_students` | Student enrollment in subjects |
+| `attendance_logs` | Recorded attendance entries |
+
+Configure the tables, relationships, and Row Level Security policies in Supabase before running the application. Keep the service-role key private and do not place it in this file.
 
 ## Run the Application
 
@@ -98,22 +115,28 @@ The student face and voice embeddings, subject associations, and attendance reco
 streamlit run app.py
 ```
 
-Open the local URL displayed by Streamlit.
+Streamlit will print a local URL, usually `http://localhost:8501`.
 
 ## Usage
 
-1. Register or log in as a teacher.
-2. Create a subject and share its subject code or QR-enabled join link.
-3. Register as a student using a clear, front-facing photo.
-4. Optionally record a voice sample during registration.
-5. Enroll the student in a subject.
-6. Take face attendance by uploading classroom photos or take voice attendance from recorded audio.
-7. Review attendance summaries and historical records.
+1. Open the application and register or log in as a teacher.
+2. Create a subject and copy or share its subject code.
+3. Register as a student and upload a clear, front-facing photo.
+4. Optionally enroll a voice profile.
+5. Join or enroll the student in a subject.
+6. Take face attendance from classroom photos.
+7. If enabled, take voice attendance from recorded audio.
+8. Review attendance summaries and historical records.
 
 ## Data and Privacy
 
-Facial and voice embeddings are biometric information. Secure the Supabase project, restrict access with appropriate Row Level Security policies, obtain consent before enrollment, and comply with applicable privacy regulations.
+Facial and voice embeddings are biometric information. Use them only with appropriate consent and according to applicable privacy laws. Protect Supabase credentials, enable suitable database policies, restrict public access, and limit retained enrollment data to what the application requires.
 
-## License
+## Contributing
 
-Add a license file if you intend to distribute this project.
+Contributions are welcome. Before submitting changes:
+
+1. Create a focused branch.
+2. Keep secrets and generated files out of the commit.
+3. Test the affected face, voice, database, and UI flows locally.
+4. Open a pull request with a clear summary and testing information.
