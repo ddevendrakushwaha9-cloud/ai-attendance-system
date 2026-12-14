@@ -34,6 +34,15 @@ def style_base_layout():
             @import url('https://fonts.googleapis.com/css2?family=Climate+Crisis&display=swap');
             @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap');
 
+            .subject-card {
+                transition: transform 0.25s ease, box-shadow 0.25s ease !important;
+            }
+
+            .subject-card:hover {
+                transform: translateY(-6px) !important;
+                box-shadow: 0 16px 32px rgba(88, 101, 242, 0.18) !important;
+            }
+
             /* Hide Streamlit top bar */
             #MainMenu, footer, header {
                 visibility: hidden;
